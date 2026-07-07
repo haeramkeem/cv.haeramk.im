@@ -1,0 +1,203 @@
+\documentclass[10pt]{article}
+
+% ---------- Page geometry (matches original docx: A4, top .7in, bottom .625in, L/R .75in) ----------
+\usepackage[a4paper, top=0.7in, bottom=0.625in, left=0.75in, right=0.75in]{geometry}
+
+% ---------- Font: Times New Roman equivalent ----------
+\usepackage[T1]{fontenc}
+\usepackage{times}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{setspace}
+
+% ---------- Base body text: 10.5pt with 1.15 line spacing (matches w:sz 21 / w:line 276 auto) ----------
+\renewcommand{\normalsize}{\fontsize{10.5}{12.1}\selectfont}
+\normalsize
+\setstretch{1.15}
+
+% ---------- Hyperlink color: blue + underline, like the original ----------
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+
+% ---------- Section heading: bold + small caps + bottom rule (matches Heading1 + pBdr) ----------
+\titleformat{\section}
+  {\fontsize{11}{13}\selectfont\bfseries\scshape}
+  {}{0em}{}
+  [{\vspace{1pt}\titlerule[0.5pt]}]
+\titlespacing{\section}{0pt}{14pt}{6pt}
+
+\pagestyle{empty}
+
+% ---------- Custom commands for the date / title / location entry layout ----------
+
+% First line of an entry: date range, bold title, right-aligned location
+\newcommand{\cvheaderline}[3]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}p{1in}@{}X@{}}
+    #1 & \textbf{#2} \hfill #3 \\
+  \end{tabularx}%
+}
+
+% Second line: date (or blank), italic org/institution
+\newcommand{\cvsubline}[2]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}p{1in}@{}X@{}}
+    #1 & \textit{#2} \\
+  \end{tabularx}%
+}
+
+% Second line variant: date + plain (non-italic) continuation text — used in Employment entries
+\newcommand{\cvdateline}[2]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}p{1in}@{}X@{}}
+    #1 & #2 \\
+  \end{tabularx}%
+}
+
+% Awards-style single line: date, bold item name, then normal continuation text
+\newcommand{\cvaward}[3]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}p{1in}@{}X@{}}
+    #1 & \textbf{#2}#3 \\
+  \end{tabularx}%
+}
+
+% Indented description block under an entry (aligned to the 1in content column)
+\newcommand{\cvdesc}[1]{%
+  \noindent\hspace*{1in}\begin{minipage}[t]{\dimexpr\linewidth-1in\relax}
+  #1
+  \end{minipage}\par\vspace{2pt}
+}
+
+% Bullet item: uses the SAME 1in tabularx column as every other entry in the
+% document, so bullet text always starts at exactly the same tab stop.
+\newcommand{\cvbulletitem}[1]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}p{1in}@{}X@{}}
+    \hspace*{0.125in}\smash{\raisebox{0.05em}{\scalebox{1.3}{$\bullet$}}} & #1 \\
+  \end{tabularx}%
+  \par\vspace{0pt}
+}
+
+\begin{document}
+
+% ================= HEADER =================
+\noindent
+{\fontsize{16.5}{19.8}\selectfont\bfseries CV\textendash{} Haeram Kim}\\[12.7pt]
+{\setstretch{1}\fontsize{9.5}{11}\selectfont
+Email : \href{mailto:haeram.kim1@gmail.com}{haeram.kim1@gmail.com}\\
+Cellphone: +82-10-7794-3717\\
+GitHub : \href{https://github.com/haeramkeem}{https://github.com/haeramkeem}\\
+LinkedIn: \href{https://www.linkedin.com/in/haeram-kim-277404220/}{https://www.linkedin.com/in/haeram-kim-277404220/}\par
+}
+\vspace{2pt}
+
+% ================= PERSONAL INFORMATION =================
+\section{Personal Information}
+\cvbulletitem{Birth: January 15th, 1998, Republic of Korea}
+\cvbulletitem{Language: Native Korean, Intermediate English \textit{(New TEPS 339, OPIc IH)}}
+\cvbulletitem{Military Service: Discharged 2020.12}
+
+% ================= PERSONAL INTERESTS =================
+\section{Personal Interests}
+\cvbulletitem{Database Management System (DBMS) and Hybrid Transactional/Analytical Processing (HTAP)}
+\cvbulletitem{Infrastructure and Site Reliability Engineering (SRE)}
+\cvbulletitem{Kubernetes and cloud native computing}
+
+% ================= EDUCATION HISTORY =================
+\section{Education History}
+
+\cvheaderline{Mar. 2024 \textasciitilde}{Master of Engineering in Computer Science and Engineering}{Seoul, Korea}
+\cvsubline{Feb. 2026}{Seoul National University}
+\cvdesc{GPA: 3.65/4.3\\
+Advisor: Prof. Hyungsoo Jung\\
+Relevant Coursework: Advanced Operating Systems, Topics in Computer Network Security, Big data and Knowledge Management Systems, Scalable High-Performance Computing, Advanced Computer Architecture\\
+Thesis: Decoupling Transactional Storage from Heterogeneous Analytical Engines via Open-Format ETL}
+
+\vspace{13.9pt}
+
+\cvheaderline{Mar. 2017 \textasciitilde}{Bachelor of Engineering in Computer Science and Engineering}{Daejeon, Korea}
+\cvsubline{Feb. 2023}{Chungnam National University}
+\cvdesc{GPA: 4.15/4.5\\
+Relevant Coursework: Computer Architectures, System Programming, Data Communications, Database Systems, Operating Systems and Practices, Computer Networks\\
+Capstone Project: Blockchain and DID (Decentralized Identity) Based Career Management Service\\
+Academic Club: System Programming Group (Education director and Treasurer)}
+
+% ================= EMPLOYMENTS AND EXPERIENCES =================
+\section{Employments and Experiences}
+
+\cvheaderline{Oct. 2022 \textasciitilde}{Cloud Engineer, SI Analytics Co., Ltd.}{Daejeon, Korea}
+\cvdateline{Feb. 2024}{Administered and troubleshot 10+ Kubernetes clusters with 30+ NVIDIA GPU nodes}
+\cvdesc{Managed private cloud including KaaS (Kubernetes as a Service), container registry, metric/log monitoring, continuous delivery and object storage solution}
+
+\vspace{13.9pt}
+
+\cvheaderline{Mar. 2022 \textasciitilde}{Kubernetes Engineer Intern, Satrec Initiative Co., Ltd.}{Daejeon, Korea}
+\cvdateline{Aug. 2022}{Installed and administered highly available, air-gapped Kubernetes cluster}
+\cvdesc{Evaluated log monitoring and container registry solution\\
+Guided and documented basic Kubernetes concepts}
+
+\vspace{13.9pt}
+
+\cvheaderline{Jan. 2022 \textasciitilde}{International Scholar, Purdue University}{West Lafayette, IN, USA}
+\cvdateline{Feb. 2022}{Researched benefits of using open-source software for an IoT solution}
+\cvdesc{Developed IoT platform for home pet care IoT solution}
+
+\vspace{13.9pt}
+
+\cvheaderline{Jun. 2021 \textasciitilde}{Web Application Developer Intern, TEEWare Inc.}{Daejeon, Korea}
+\cvdateline{Aug. 2021}{Developed web dashboard and API server for Hardware Security Module (HSM)}
+
+% ================= PUBLICATIONS =================
+\section{Publications}
+
+\cvheaderline{Sept. 2024}{FDPVirt: Flexible Data Placement SSD Emulator}{}
+\cvsubline{}{J. Park, H. Kim, J. Ha, H. Jung, H. Eom}
+\cvdesc{2024 IEEE International Conference on Cluster Computing Workshops (CLUSTER Workshops), pp. 198-199\\
+Developed NVMe FDP functionalities on kernel module-based NVMe SSD emulator (NVMeVirt)}
+
+\vspace{13.9pt}
+
+\cvheaderline{Oct. 2022}{Petification: Node-RED Based Pet Care IoT Solution Using MQTT Broker}{}
+\cvsubline{}{H. Kim, H. Kang, S. Kim, D. Choi, J. You, A. Smith, M. Lee}
+\cvdesc{13th International Conference on Information and Communication Technology Convergence (ICTC), pp. 25-29\\
+Work performed during an international scholar at Purdue University}
+
+% ================= PROJECTS =================
+\section{Projects}
+
+\cvheaderline{Sept. 2024 \textasciitilde}{Accelerating Query Performance Using In-Storage Processing}{}
+\cvsubline{Jan. 2026}{Seoul National University}
+\cvdesc{Designed and developed a user-space library for coordinating OLTP/OLAP engines and Computational Storage Devices (CSDs)\\
+Currently under review for SIGMOD'27 (Proceedings of the 2027 International Conference on Management of Data)}
+
+\vspace{13.9pt}
+
+\cvheaderline{May. 2022 \textasciitilde}{QR-UFO (Barrier-free Mobile Self-Service Kiosk Application)}{}
+\cvsubline{Nov. 2022}{The 10th K-Hackathon, Ministry of Science and ICT}
+\cvdesc{Led project from initial planning to finals\\
+Developed and managed Amazon Web Service cloud resources and CI/CD pipeline}
+
+% ================= AWARDS AND HONORS =================
+\section{Awards and Honors}
+
+\cvaward{Nov. 2022}{Honorable Mention}{ at the 10th K-Hackathon}
+\cvaward{Sep. 2022}{Academic Excellence Scholarship}{}
+\cvaward{Mar. 2022}{Academic Excellence Scholarship}{}
+\cvaward{Sep. 2021}{Academic Excellence Scholarship}{}
+\cvaward{Aug. 2021}{Baek-ma Scholarship}{ (Alumni Scholarship)}
+\cvaward{Sep. 2018}{Academic Excellence Scholarship}{}
+\cvaward{Mar. 2018}{Academic Excellence Scholarship}{}
+\cvaward{Sep. 2017}{Academic Excellence Scholarship}{}
+
+% ================= SKILLS AND TECHNIQUES =================
+\section{Skills and Techniques}
+\cvbulletitem{Programming Languages: C, C++, Shell Script, Golang, JavaScript (TypeScript), Java, Python}
+\cvbulletitem{Databases: PostgreSQL, DuckDB, Prometheus, MySQL / MariaDB, Oracle}
+\cvbulletitem{Tools and Platforms: Linux, Kubernetes, Docker}
+
+\end{document}
